@@ -21,3 +21,9 @@
 - **Found:** The list code ran queries inside a loop. My test counted 12 queries for 5 leads.
 - **Cause:** Two extra queries per lead (owner name and note count). With 400 leads that is about 800 round trips of 10 ms, roughly 8 seconds.
 - **Fix:** Fetch everything in one query using a join and a count subquery.
+## 4. Sales manager can see Accounts leads
+
+- **Found:** `access.js` said managers see their team's leads, but the code gave them every lead. Opening a lead by id and adding a note had no check at all.
+- **Cause:** Managers were treated like admins, and two routes did not use the access rule.
+- **Fix:** Limited managers to their team and applied the same rule to both routes.
+- **Still open:** The app trusts the `x-user-id` header, so a real login is needed. I did not add one, to keep the change small.
