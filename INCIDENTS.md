@@ -16,3 +16,8 @@
 - **Found:** `app.js` kept the count in a variable. My test saved a lead straight to the database, and the counter still showed 0.
 - **Cause:** Lambda runs several copies of the app and shuts idle ones down. Each copy had its own count, starting at 0.
 - **Fix:** Removed the variable. The app now counts today's leads (by IST day) from the database.
+## 3. Leads list is slow
+
+- **Found:** The list code ran queries inside a loop. My test counted 12 queries for 5 leads.
+- **Cause:** Two extra queries per lead (owner name and note count). With 400 leads that is about 800 round trips of 10 ms, roughly 8 seconds.
+- **Fix:** Fetch everything in one query using a join and a count subquery.
