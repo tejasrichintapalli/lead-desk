@@ -11,3 +11,8 @@
 - **Found:** In `digest.js`, the end time had `+05:30` but the start time did not. My test with a 12:30 AM IST lead returned an empty summary.
 - **Cause:** AWS Lambda runs in UTC, so "yesterday" started at 5:30 AM IST. Leads between midnight and 5:30 AM were skipped.
 - **Fix:** Added `+05:30` to the start time. The test sets the time zone to UTC, because an IST laptop hides the bug.
+## 2. Leads today counter drops to zero
+
+- **Found:** `app.js` kept the count in a variable. My test saved a lead straight to the database, and the counter still showed 0.
+- **Cause:** Lambda runs several copies of the app and shuts idle ones down. Each copy had its own count, starting at 0.
+- **Fix:** Removed the variable. The app now counts today's leads (by IST day) from the database.
