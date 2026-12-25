@@ -27,3 +27,8 @@
 - **Cause:** Managers were treated like admins, and two routes did not use the access rule.
 - **Fix:** Limited managers to their team and applied the same rule to both routes.
 - **Still open:** The app trusts the `x-user-id` header, so a real login is needed. I did not add one, to keep the change small.
+## 5. Notes are empty after the migration
+
+- **Found:** The app reads `content`, and migration 003 should copy `body` into it. My test showed it stayed empty.
+- **Cause:** 003 used `WHERE content IS NOT NULL`, which matched no rows.
+- **Fix:** Added migration 004 to copy the text, without editing 003 because it already ran in production. Also updated the seed script to fill `content`.
