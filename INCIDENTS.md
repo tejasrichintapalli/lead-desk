@@ -32,3 +32,9 @@
 - **Found:** The app reads `content`, and migration 003 should copy `body` into it. My test showed it stayed empty.
 - **Cause:** 003 used `WHERE content IS NOT NULL`, which matched no rows.
 - **Fix:** Added migration 004 to copy the text, without editing 003 because it already ran in production. Also updated the seed script to fill `content`.
+## 6. Duplicate leads and thank-you emails
+
+- **Found:** The form sends a `submission_id`, but the server never checked it. My test sent two requests at once and got 2 leads.
+- **Cause:** Mobile users tap Send more than once, and every request was saved and emailed.
+- **Fix:** Added a unique index on `submission_id` (migration 005). Save first, and send the email only if the row is new.
+- **Trade-off:** If sending the email fails, a retry will not send it again. A retry queue would solve this.
